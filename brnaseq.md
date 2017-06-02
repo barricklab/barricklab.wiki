@@ -9,3 +9,6 @@ Add this to your shell login script:
 
 ## Running on TACC
 ### Read Trimming
+
+    gdtools RUNFILE -p -m trimmomatic-PE-unique
+    gdtools RUNFILE -p -e brnaseq
