@@ -11,4 +11,4 @@ Add this to your shell login script:
 ### Read Trimming
 
     gdtools RUNFILE -p -m trimmomatic-PE-unique
-    gdtools RUNFILE -p -e brnaseq
+    gdtools RUNFILE -p -e brnaseq --options "-j <numthreads>"
