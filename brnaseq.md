@@ -1,5 +1,3 @@
-# _brnaseq_
-
 ## Prerequisites
 
 You need these programs installed and in your path to run _brnaseq_
