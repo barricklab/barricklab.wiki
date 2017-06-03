@@ -18,11 +18,15 @@ Download the latest version of _breseq_ from the [GitHub repository](https://git
 
 Download the latest binary version from the [Trimmomatic site](http://www.usadellab.org/cms/?page=trimmomatic). Unzip the download and copy/rename the entire folder to `$HOME/local/trimmomatic`.
 
-Then add this shortcut to your shell login script (e.g., `~/.bash.rc`):
+We need to add a shortcut to invoke `trimmomatic` using just that as the command name, instead of the complicated java invokation. To do this, crrea
+    
+    #!/bin/bash
+    java -jar $HOME/local/trimmomatic/trimmomatic-0.XX.jar $@
 
-    alias trimmomatic="java -jar $HOME/local/trimmomatic/trimmomatic-0.XX.jar"
+You must use the path to your install (and replace XX with the version of trimmomatic that is there).
 
-You must replace XX with the verison of trimmomatic that you downloaded.
+Make the `trimmomatic` script executable (e.g., `chmod 755 trimmomatic`) and add the path where you put this script into your shell login script (e.g., `~/.bash.rc`).
+
 
 Be sure that you reload your shell login script after making these changes.
 
