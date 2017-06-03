@@ -26,6 +26,20 @@ You must replace XX with the verison of trimmomatic that you downloaded.
 
 Be sure that you reload your shell login script after making these changes.
 
+## GenomeDiff files
+
+You need a GenomeDiff file that contains metadata describing the proper references file, read files, and adaptor files to be used. It should look something like this:
+
+    #=GENOME_DIFF 1.0
+    #=AUTHOR	Sally sequencer
+    #=REFSEQ	
+    https://raw.githubusercontent.com/barricklab/LTEE/9dc575a2aa1780dd92f4220ceccc36045d0a9b36/reference/REL606.gbk
+    #=ADAPTSEQ	BarrickLab-Private:genomes/adapters/illumina_truseq_6bp_dual_barcode_PE_v2.fasta
+    #=READSEQ	BarrickLab-Private:path/Project_X/this_sample_L004_R2_001.fastq.gz  
+    #=READSEQ	BarrickLab-Private:path/Project_X/this_sample_L004_R1_001.fastq.gz
+
+REFSEQ, ADAPTSEQ, and READSEQ are paths, with some functionality for looking at web/server locations. You can look for other examples in the lab's dcamp repository.
+
 ## Running on TACC
 
 Assume you are running samples from `project`. First, create an output directory, e.g., `$SCRATCH/project`. Now copy GenomeDiff files describing each sample to be analyzed into a folder called `$SCRATCH/project/01_Data`.
@@ -49,3 +63,6 @@ You can run them one-by-one, or set the count command to start after the trim co
     sbatch --dependency=afterok:<jobid> branaseq_count.slurm
 
 Where <jobid> is the number obtained after submitting the first batch of commands.
+
+## Notes
+1. If you attached adaptors such that R2 instead of R1 corresponds to the original RNA strand, then you can change the order of the pairs in the GenomeDiff file and things will be properly reversed throughout the pathway.
