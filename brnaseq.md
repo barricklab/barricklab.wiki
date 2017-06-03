@@ -35,8 +35,8 @@ You need a GenomeDiff file that contains metadata describing the proper referenc
     #=REFSEQ	
     https://raw.githubusercontent.com/barricklab/LTEE/9dc575a2aa1780dd92f4220ceccc36045d0a9b36/reference/REL606.gbk
     #=ADAPTSEQ	BarrickLab-Private:genomes/adapters/illumina_truseq_6bp_dual_barcode_PE_v2.fasta
-    #=READSEQ	BarrickLab-Private:path/Project_X/this_sample_L004_R2_001.fastq.gz  
-    #=READSEQ	BarrickLab-Private:path/Project_X/this_sample_L004_R1_001.fastq.gz
+    #=READSEQ	BarrickLab-Private:path/Project_X/this_sample_L004_R1_001.fastq.gz  
+    #=READSEQ	BarrickLab-Private:path/Project_X/this_sample_L004_R2_001.fastq.gz
 
 REFSEQ, ADAPTSEQ, and READSEQ are paths, with some functionality for looking at web/server locations. You can look for other examples in the lab's dcamp repository.
 
@@ -65,4 +65,4 @@ You can run them one-by-one, or set the count command to start after the trim co
 Where <jobid> is the number obtained after submitting the first batch of commands.
 
 ## Notes
-1. If you attached adaptors such that R2 instead of R1 corresponds to the original RNA strand, then you can change the order of the pairs in the GenomeDiff file and things will be properly reversed throughout the pathway.
+1. The order of read file pairs in the GenomeDiff file matters. Normally R1 in a pair should be before R2, but if you attached adaptors such that R2 instead of R1 corresponds to the original RNA strand, then you can change the order of the pairs in the GenomeDiff file and things will be properly reversed throughout the pathway.
