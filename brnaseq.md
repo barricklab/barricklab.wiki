@@ -22,7 +22,7 @@ Download the latest binary version from the [Trimmomatic site](http://www.usadel
 
 Then add this shortcut to your shell login script (e.g., `~/.bash.rc`):
 
-    alias trimmomatic='java -jar $HOME/local/trimmomatic/trimmomatic-0.XX.jar]'
+    alias trimmomatic="java -jar $HOME/local/trimmomatic/trimmomatic-0.XX.jar"
 
 You must replace XX with the verison of trimmomatic that you downloaded.
 
