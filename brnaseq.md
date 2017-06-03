@@ -1,14 +1,40 @@
-# brnaseq
-## Setup
-### GD files
-### bowtie2
-### trimmomatic
-Add this to your shell login script:
+# _brnaseq_
+
+## Prerequisites
+
+You need these programs installed and in your path to run _brnaseq_
+* _brnaseq_ script
+* _bowtie2_ 2.2.6 or later
+* _htseq_ 0.6.1p1 or later
+* _breseq_ 0.31 or later
+* _trimmomatic_ 0.36 or later
+
+Obtain _brnaseq_ by cloning this repository. Then add the resulting folder containing _brnaseq_ to your `$PATH`.
+
+On TACC, you can load _bowtie2_ and _htseq_ from modules, for example:
+
+    module load htseq
+    module load bowtie/2.2.6
+
+Download the latest version of _breseq_ from the [GitHub repository](https://github.com/barricklab/breseq/releases).
+
+Download the latest binary version from the [Trimmomatic site](http://www.usadellab.org/cms/?page=trimmomatic). Unzip the download and copy/rename the entire folder to `$HOME/local/trimmomatic`.
+
+Then add this shortcut to your shell login script (e.g., `~/.bash.rc`):
 
     alias trimmomatic='java -jar [path/to/trimmomatic/trimmomatic-0.XX.jar]'
 
-## Running on TACC
-### Read Trimming
+Be sure that you reload your shell login script after making these changes.
 
-    gdtools RUNFILE -p -m trimmomatic-PE-unique
-    gdtools RUNFILE -p -e brnaseq --options "-j <numthreads>"
+## Running on TACC
+
+Assume you are running samples from `project`. First, create an output directory, e.g., `$SCRATCH/project`. Now copy GenomeDiff files describing each sample to be analyzed into a folder called `$SCRATCH/project/01_Data`.
+
+From the directory `$SCRATCH/project`, run these commands:
+
+    gdtools RUNFILE -r trim_commands -p -m trimmomatic-PE-unique
+    gdtools RUNFILE -r count_commands -p -e brnaseq --options "-j 4"
+
+The -j option is the number of threads, you can adjust this parameter as you see fit, but you should likewise adjust the
+
+
