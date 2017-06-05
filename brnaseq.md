@@ -68,5 +68,11 @@ You can run them one-by-one, or set the count command to start after the trim co
 
 Where `<jobid>` is the number obtained after submitting the first batch of commands.
 
+## Finishing
+
+You can put together all of the output into one file suitable for input into DESeq by running this command after all jobs have finished.
+
+   brnaseq FINISH
+
 ## Notes
 1. The order of read file pairs in the GenomeDiff file matters. Normally R1 in a pair should be before R2, but if you attached adaptors such that R2 instead of R1 corresponds to the original RNA strand, then you can change the order of the pairs in the GenomeDiff file and things will be properly reversed throughout the pathway.
