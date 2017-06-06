@@ -58,13 +58,13 @@ The -threads and -j options iarethe number of threads to use per process, you ca
 You now have two files of commands that can be run for the trim and count stages of the analysis.
 To run these on TACC create these launcher files:
 
-    launcher_creator.py -j trim_commands -q normal -n branaseq_trim -a <allocation> -t 2:00:00 -e <your_email> 
-    launcher_creator.py -j count_commands -q normal -n branaseq_count -a <allocation> -t 8:00:00 -e <your_email> 
+    launcher_creator.py -j trim_commands -q normal -n brnaseq_trim -a <allocation> -t 2:00:00 -e <your_email> 
+    launcher_creator.py -j count_commands -q normal -n brnaseq_count -a <allocation> -t 8:00:00 -e <your_email> 
 
 You can run them one-by-one, or set the count command to start after the trim command
 
-    sbatch branaseq_trim.slurm
-    sbatch --dependency=afterok:<jobid> branaseq_count.slurm
+    sbatch brnaseq_trim.slurm
+    sbatch --dependency=afterok:<jobid> brnaseq_count.slurm
 
 Where `<jobid>` is the number obtained after submitting the first batch of commands.
 
